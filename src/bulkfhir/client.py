@@ -230,6 +230,18 @@ class BulkExportClient:
             written.append(location)
         return written
 
+    def iter_file(self, job: ExportJob, file: OutputFile) -> Iterator[dict[str, Any]]:
+        """Yield the resources of one named file from the job's manifest.
+
+        ``stream_resources`` flattens every file into a single stream, which
+        loses track of which file a resource came from. Callers that record
+        lineage, or that want to handle one resource type at a time, need the
+        files kept apart -- so they get them one at a time here.
+        """
+        if job.manifest is None:
+            raise ValueError("job has no manifest; call wait_for_manifest first")
+        return iter_resources(self._stream_file(file, job.manifest.requires_access_token))
+
     def stream_resources(
         self, job: ExportJob, *, types: Iterable[str] | None = None
     ) -> Iterator[dict[str, Any]]:
