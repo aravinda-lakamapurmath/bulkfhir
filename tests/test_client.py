@@ -182,3 +182,15 @@ def test_export_convenience_resumes_instead_of_restarting(client, server, tmp_pa
     _, again = client.export(LocalSink(tmp_path / "out2"), store=state, group_id="g1")
     assert again == []            # everything already downloaded
     assert server.kickoffs == 1   # and the export was not started a second time
+
+
+def test_iter_file_keeps_files_apart(client, server):
+    """iter_file yields one manifest file at a time, so lineage survives."""
+    job = client.start_export()
+    client.wait_for_manifest(job)
+    assert job.manifest is not None
+    per_file = {f.type: list(client.iter_file(job, f)) for f in job.manifest.output}
+    assert sorted(per_file) == ["Observation", "Patient"]
+    assert len(per_file["Patient"]) == 3
+    assert len(per_file["Observation"]) == 2
+    assert all(r["resourceType"] == "Patient" for r in per_file["Patient"])
