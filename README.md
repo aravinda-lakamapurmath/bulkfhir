@@ -2,9 +2,14 @@
 
 A resumable, streaming Python client for FHIR Bulk Data (`$export`).
 
+[![PyPI](https://img.shields.io/pypi/v/bulkfhir)](https://pypi.org/project/bulkfhir/)
+[![Python](https://img.shields.io/pypi/pyversions/bulkfhir)](https://pypi.org/project/bulkfhir/)
+[![License](https://img.shields.io/pypi/l/bulkfhir)](LICENSE)
 [![CI](https://github.com/aravinda-lakamapurmath/bulkfhir/actions/workflows/ci.yml/badge.svg)](https://github.com/aravinda-lakamapurmath/bulkfhir/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://pypi.org/project/bulkfhir/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+```bash
+pip install bulkfhir
+```
 
 Pulling a population-scale export out of an EHR is not a download. It is a
 long-running conversation with a server that will make you wait, throttle you
