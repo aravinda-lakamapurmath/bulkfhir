@@ -149,6 +149,16 @@ for observation in client.stream_resources(job, types=["Observation"]):
     warehouse.write(observation)
 ```
 
+`stream_resources` flattens every file in the manifest into one stream, which loses
+track of which file a resource came from. When that matters — recording lineage, or
+handling one resource type at a time — take the files one at a time instead:
+
+```python
+for f in job.manifest.output:
+    for resource in client.iter_file(job, f):
+        warehouse.write(resource, source_file=f.url)
+```
+
 ## Taking control of the loop
 
 `export()` is the convenience wrapper. The steps underneath are all public, so
