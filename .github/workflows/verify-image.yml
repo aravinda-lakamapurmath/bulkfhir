@@ -1,0 +1,24 @@
+name: Verify publish image resolves
+
+# TEMPORARY. Resolves the Docker image used by the publish step and nothing else.
+# No PyPI contact, no OIDC, no environment, no artifacts. Delete after use.
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull the pinned publish image
+        run: |
+          REF=7245906fb61fa33a13554f9d5fb856fe61758086
+          IMG="ghcr.io/pypa/gh-action-pypi-publish:${REF}"
+          echo "resolving $IMG"
+          docker manifest inspect "$IMG" > /dev/null
+          echo "MANIFEST OK"
+          docker pull --quiet "$IMG"
+          echo "PULL OK"
+          docker image inspect "$IMG" --format 'digest={{index .RepoDigests 0}}'
